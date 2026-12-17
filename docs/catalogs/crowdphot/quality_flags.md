@@ -49,6 +49,17 @@ normal χ² while its fit rests on fewer pixels. Each lightcurve entry carries:
 In `objects`, `n_dq_flagged_{band}` counts a filter's detections with `n_masked_r3` > 0 or the
 SATURATED bit set.
 
+## Extent: `spread_model`
+
+CrowdPhot's `spread_model` compares a source's profile with the PSF: 0 for a point source, above
+0 for an extended one. Each lightcurve entry carries it with its error (`spread_model_err`), and
+`med_spread_model_{band}` is the median over a filter's detections.
+
+CrowdPhot can also measure the unresolved background structure in crowded fields
+(`bkg_struct`, `bkg_flag`) when its background covariance is on. The per-image photometry behind
+this catalog ran without it, so those columns are not in this catalog. They are planned for a
+later catalog from CrowdPhot's joint photometry, where the correction is designed to run.
+
 ## Merging: `merge_ambiguous`
 
 True if, when the filters were merged into stars, some filter had more than one candidate within

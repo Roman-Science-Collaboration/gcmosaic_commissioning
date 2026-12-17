@@ -108,6 +108,18 @@ columns:
     unit: ""
     group: Detector and fit
     description: CrowdPhot significance.
+  - name: spread_model
+    dtype: float32
+    unit: ""
+    group: Detector and fit
+    description: >
+      CrowdPhot spread_model: the source's extent compared with the PSF, 0 for a point
+      source, above 0 extended.
+  - name: spread_model_err
+    dtype: float32
+    unit: ""
+    group: Detector and fit
+    description: Error of spread_model.
 
   # --- Data quality -------------------------------------------------------
   - name: npix

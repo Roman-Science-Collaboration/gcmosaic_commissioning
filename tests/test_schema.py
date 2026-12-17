@@ -64,14 +64,14 @@ def test_expanded_names_unique(catalog, table):
 
 
 def test_crowdphot_objects_counts():
-    """objects has 21 per-band columns for each of 8 bands, plus the star-level ones."""
+    """objects has 22 per-band columns for each of 8 bands, plus the star-level ones."""
 
     info = schema.load_catalog_info('crowdphot')
     cols = schema.load_table('crowdphot', 'objects')['columns']
     n_band_cols = sum(schema.is_per_band(c) for c in cols)
 
     assert len(info['bands']) == 8
-    assert n_band_cols == 21
+    assert n_band_cols == 22
     assert len(schema.column_names('crowdphot', 'objects')) == (
         len(cols) - n_band_cols + n_band_cols * 8)
 

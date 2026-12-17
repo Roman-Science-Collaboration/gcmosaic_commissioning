@@ -271,3 +271,10 @@ columns:
     unit: ""
     group: "Per band: fit quality"
     description: Median CrowdPhot significance of the band's detections.
+  - name: med_spread_model_{band}
+    dtype: float32
+    unit: ""
+    group: "Per band: fit quality"
+    description: >
+      Median CrowdPhot spread_model of the band's detections: the source's extent
+      compared with the PSF, 0 for a point source, above 0 extended.
