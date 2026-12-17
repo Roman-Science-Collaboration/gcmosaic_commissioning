@@ -32,7 +32,9 @@ columns:
     group: Identification and position
     description: >
       Right ascension at ref_epoch, from the straight-line fit to all detections in
-      all bands; the weighted mean when n_det_total ≤ 2. Used for partitioning.
+      all bands. It is the weighted mean instead when n_det_total ≤ 2 or the
+      detections span less than 1 d (mjd_last − mjd_first < 1 d). Used for
+      partitioning.
   - name: dec
     dtype: float64
     unit: deg
@@ -53,8 +55,9 @@ columns:
     unit: d (MJD)
     group: Identification and position
     description: >
-      Reference epoch of ra, dec: the midpoint of the mosaic's time span. One value
-      for every row.
+      Reference epoch of ra, dec. For a star with a proper motion, the midpoint of
+      the mosaic's time span, the same for all such stars. For a star without one
+      (see pmra), the weighted mean time of its detections.
   - name: _healpix_29
     dtype: int64
     unit: ""
@@ -113,7 +116,9 @@ columns:
     group: Astrometric fit
     description: >
       Proper motion in right ascension, μ_α* = μ_α cos δ, from the straight-line
-      fit. NaN when n_det_total ≤ 2.
+      fit. NaN when n_det_total ≤ 2 or the detections span less than 1 d
+      (mjd_last − mjd_first < 1 d): a fit over a short span extrapolated to
+      ref_epoch would move the position far from every detection.
   - name: pmdec
     dtype: float32
     unit: mas / yr
@@ -135,12 +140,14 @@ columns:
     group: Astrometric fit
     description: >
       χ² of the straight-line fit, with calibrated position errors, on
-      2 n_det_total − 4 degrees of freedom.
+      2 n_det_total − 4 degrees of freedom. For a star without a proper motion
+      (see pmra), χ² about the weighted mean position, on 2 n_det_total − 2.
   - name: uwe
     dtype: float32
     unit: ""
     group: Astrometric fit
-    description: Unit-weight error, sqrt(astrom_chi2 / (2 n_det_total − 4)).
+    description: >
+      Unit-weight error, sqrt(astrom_chi2 / dof), with dof as for astrom_chi2.
   - name: ruwe
     dtype: float32
     unit: ""

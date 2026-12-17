@@ -9,7 +9,10 @@ Each image's catalog keeps a detection if any of these holds:
 
 - its CrowdPhot significance is > 150; or
 - log₁₀ χ² < 2.5 − crowding; or
-- χ² is NaN (the cores of saturated stars).
+- χ² is NaN (the cores of saturated stars) and the fit used more than 3 pixels (`npix` > 3).
+
+A detection with NaN χ² fitted on 3 pixels or fewer is always rejected, whatever its
+significance. In our tests these were fits on almost no data, not saturated stars.
 
 The cut removes most spurious detections: PSF residuals around bright stars and fits to
 noise. It also removes some faint real detections, so the stacked catalog is shallower than one

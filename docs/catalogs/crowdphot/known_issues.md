@@ -26,6 +26,16 @@ per-exposure quality cut removes most of them, and the rest seldom pass the dete
 rule in 2 filters. Saturated pixels are not masked in the photometry, so the cores of saturated
 stars are fit. Their detections carry the SATURATED bit in `dq_or_r3`.
 
+## Variability flag
+
+`var_{band}` flags more stars than are truly variable. Blends are the main cause: a neighbour
+fitted separately in some images and absorbed in others splits a star's magnitudes into two
+levels, typically a few tenths of a magnitude apart. Stars with a close neighbour are flagged
+far more often than isolated ones. The magnitude errors are also calibrated with one correction
+per filter, which overestimates the errors of some stars and underestimates those of others,
+depending on brightness. Check a flagged star's lightcurve, `ruwe` and nearby stars before
+trusting the flag.
+
 ## Astrometric frame (first release)
 
 Each image is tied to Gaia DR3 on its own. Frame errors common to an image's stars move them

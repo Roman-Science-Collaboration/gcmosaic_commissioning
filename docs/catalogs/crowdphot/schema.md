@@ -18,7 +18,8 @@ schema.column_names('crowdphot', 'objects', bands=['F146'])  # star-level + F146
   shown once, as `mag_{band}`, and the full list of names is under each table. The filters are
   F062, F087, F106, F129, F146, F158, F184 and F213.
 - **Star position vs band positions.** `ra`, `dec` are the star's position at `ref_epoch` from
-  the straight-line fit to all filters. `ra_{band}`, `dec_{band}` are the plain weighted means of
+  the straight-line fit to all filters. A star whose detections span less than 1 d gets no proper
+  motion: its `ra`, `dec` are the weighted mean position, at its own mean time `ref_epoch`. `ra_{band}`, `dec_{band}` are the plain weighted means of
   one filter's detections, at that filter's mean time `mjd_{band}`.
 - **Errors in RA** are on the sky: `ra_err` already includes cos δ, as `pmra` is μ_α cos δ (as in
   Gaia).

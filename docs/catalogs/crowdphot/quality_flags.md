@@ -11,7 +11,9 @@ plus a proper motion. With calibrated errors, the unit-weight error is
 
 > `uwe` = sqrt(`astrom_chi2` / (2 `n_det_total` − 4)),
 
-defined for at least 3 detections. `ruwe` divides `uwe` by its median among stars of the same
+defined for at least 3 detections. A star whose detections span less than 1 d gets no proper
+motion (`pmra`, `pmdec` are NaN). Its χ² is about the weighted mean position, on
+2 `n_det_total` − 2 degrees of freedom. `ruwe` divides `uwe` by its median among stars of the same
 main filter (the one with most detections), magnitude and number of detections. This follows
 Gaia's RUWE. A well-behaved single star has `ruwe` ≈ 1. High values flag:
 
