@@ -1,0 +1,55 @@
+site_name: Roman GC Mosaic Catalogs
+site_description: Documentation for the catalogs of the Roman Galactic Center mosaic
+site_url: https://roman-science-collaboration.github.io/gcmosaic_commissioning/
+repo_url: https://github.com/Roman-Science-Collaboration/gcmosaic_commissioning
+repo_name: gcmosaic_commissioning
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+# Fills <!-- schema-... --> placeholders from src/gcmosaic/schemas/.
+hooks:
+  - hooks/schema_tables.py
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Access: access.md
+  - Skycells: skycells.md
+  - Catalogs:
+      - CrowdPhot:
+          - catalogs/crowdphot/index.md
+          - Schema: catalogs/crowdphot/schema.md
+          - Selection: catalogs/crowdphot/selection.md
+          - Quality flags: catalogs/crowdphot/quality_flags.md
+          - Known issues: catalogs/crowdphot/known_issues.md
+      - rst1pass: catalogs/rst1pass/index.md
+  - Notebooks: notebooks.md
+  - Changelog: changelog.md

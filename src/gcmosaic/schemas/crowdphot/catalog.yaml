@@ -1,0 +1,18 @@
+# CrowdPhot stacked catalog of the Roman GC mosaic: catalog-level description.
+# Column definitions are in objects.yaml and lightcurve.yaml.
+
+name: crowdphot
+title: CrowdPhot stacked catalog
+status: in production (schema draft)
+schema_version: draft-2026-12-16
+description: >
+  One row per star, stacked from the per-exposure CrowdPhot.jl `photometry image`
+  catalogs of every exposure in the GC mosaic, delivered as a HATS collection that
+  LSDB opens. Each star carries a nested lightcurve with every detection in every
+  filter.
+
+# Filters of the mosaic. Per-band columns carry these as a suffix (mag_F146).
+bands: [F062, F087, F106, F129, F146, F158, F184, F213]
+
+# Tables of the HATS collection, in the order the docs show them.
+tables: [objects, lightcurve]

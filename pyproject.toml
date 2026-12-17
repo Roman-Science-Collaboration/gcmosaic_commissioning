@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcmosaic"
+version = "0.1.0.dev0"
+description = "Documentation, utilities and example notebooks for the Roman Galactic Center mosaic catalogs"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+# Reading and plotting the catalogs (used by the notebooks).
+catalog = ["lsdb", "nested-pandas", "astropy", "matplotlib"]
+docs = ["mkdocs-material>=9.5"]
+test = ["pytest"]
+
+[project.urls]
+Documentation = "https://roman-science-collaboration.github.io/gcmosaic_commissioning/"
+Source = "https://github.com/Roman-Science-Collaboration/gcmosaic_commissioning"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gcmosaic = ["schemas/*/*.yaml", "schemas/*/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

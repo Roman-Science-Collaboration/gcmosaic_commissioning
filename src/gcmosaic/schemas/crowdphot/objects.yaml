@@ -1,0 +1,273 @@
+# Columns of the `objects` table: one row per kept star.
+#
+# Each column has:
+#   name         column name; "{band}" is replaced by each filter in catalog.yaml
+#   dtype        int8, int16, int32, int64, uint32, float32, float64, bool or string
+#   unit         unit string ("" for dimensionless or for flags and identifiers)
+#   description  meaning
+#   group        heading the docs list the column under
+# and optionally:
+#   dictionary   true if the string column is dictionary-encoded
+
+table: objects
+title: objects (one row per kept star)
+description: >
+  Star-level columns, then per-band columns with the filter as a suffix
+  (mag_F146). A star is kept if at least 2 filters pass the detection-fraction
+  rule (pass_{band}).
+
+columns:
+
+  # --- Identification and position ---------------------------------------
+  - name: star_id
+    dtype: int64
+    unit: ""
+    group: Identification and position
+    description: >
+      Unique star identifier: HEALPix order-10 pixel number × 2^24 + a running
+      number within that pixel.
+  - name: ra
+    dtype: float64
+    unit: deg
+    group: Identification and position
+    description: >
+      Right ascension at ref_epoch, from the straight-line fit to all detections in
+      all bands; the weighted mean when n_det_total ≤ 2. Used for partitioning.
+  - name: dec
+    dtype: float64
+    unit: deg
+    group: Identification and position
+    description: Declination at ref_epoch, as for ra.
+  - name: ra_err
+    dtype: float32
+    unit: mas
+    group: Identification and position
+    description: Error of ra, on the sky (includes cos δ, as in Gaia).
+  - name: dec_err
+    dtype: float32
+    unit: mas
+    group: Identification and position
+    description: Error of dec.
+  - name: ref_epoch
+    dtype: float64
+    unit: d (MJD)
+    group: Identification and position
+    description: >
+      Reference epoch of ra, dec: the midpoint of the mosaic's time span. One value
+      for every row.
+  - name: _healpix_29
+    dtype: int64
+    unit: ""
+    group: Identification and position
+    description: HEALPix order-29 spatial index, added by hats-import.
+  - name: skycell
+    dtype: string
+    dictionary: true
+    unit: ""
+    group: Identification and position
+    description: >
+      Roman skycell whose core holds ra, dec, named as in the current CRDS skymap
+      roman_wfi_skycells_0002.asdf (e.g. 267m27x51y30).
+  - name: skycell_v1
+    dtype: string
+    dictionary: true
+    unit: ""
+    group: Identification and position
+    description: >
+      The same skycell's name in the earlier skymap roman_wfi_skycells_0001.asdf,
+      used by the program 1054 L3 products now on MAST (e.g. 267m27x30y49).
+
+  # --- Detections and merge ----------------------------------------------
+  - name: mjd_first
+    dtype: float64
+    unit: d (MJD)
+    group: Detections and merge
+    description: Time of the first detection, in any band.
+  - name: mjd_last
+    dtype: float64
+    unit: d (MJD)
+    group: Detections and merge
+    description: Time of the last detection, in any band.
+  - name: n_det_total
+    dtype: int16
+    unit: ""
+    group: Detections and merge
+    description: Detections in all bands (N of the straight-line fit).
+  - name: n_bands_pass
+    dtype: int8
+    unit: ""
+    group: Detections and merge
+    description: Number of bands with pass_{band} true; ≥ 2 for every row.
+  - name: merge_ambiguous
+    dtype: bool
+    unit: ""
+    group: Detections and merge
+    description: >
+      More than one candidate within the merge radius in some band when the band
+      stacks were merged into stars.
+
+  # --- Astrometric fit ----------------------------------------------------
+  - name: pmra
+    dtype: float32
+    unit: mas / yr
+    group: Astrometric fit
+    description: >
+      Proper motion in right ascension, μ_α* = μ_α cos δ, from the straight-line
+      fit. NaN when n_det_total ≤ 2.
+  - name: pmdec
+    dtype: float32
+    unit: mas / yr
+    group: Astrometric fit
+    description: Proper motion in declination, as for pmra.
+  - name: pmra_err
+    dtype: float32
+    unit: mas / yr
+    group: Astrometric fit
+    description: Error of pmra.
+  - name: pmdec_err
+    dtype: float32
+    unit: mas / yr
+    group: Astrometric fit
+    description: Error of pmdec.
+  - name: astrom_chi2
+    dtype: float32
+    unit: ""
+    group: Astrometric fit
+    description: >
+      χ² of the straight-line fit, with calibrated position errors, on
+      2 n_det_total − 4 degrees of freedom.
+  - name: uwe
+    dtype: float32
+    unit: ""
+    group: Astrometric fit
+    description: Unit-weight error, sqrt(astrom_chi2 / (2 n_det_total − 4)).
+  - name: ruwe
+    dtype: float32
+    unit: ""
+    group: Astrometric fit
+    description: >
+      Renormalized unit-weight error: uwe over the median uwe of stars with the same
+      main band, magnitude and n_det_total. About 1 for a well-behaved single star;
+      high values flag blends, binaries and mis-centred fits.
+
+  # --- Per band: position -------------------------------------------------
+  - name: ra_{band}
+    dtype: float64
+    unit: deg
+    group: "Per band: position"
+    description: Weighted mean right ascension of the band's detections (no motion applied).
+  - name: dec_{band}
+    dtype: float64
+    unit: deg
+    group: "Per band: position"
+    description: Weighted mean declination of the band's detections.
+  - name: ra_err_{band}
+    dtype: float32
+    unit: mas
+    group: "Per band: position"
+    description: Error of ra_{band}, on the sky, from calibrated errors.
+  - name: dec_err_{band}
+    dtype: float32
+    unit: mas
+    group: "Per band: position"
+    description: Error of dec_{band}, from calibrated errors.
+  - name: mjd_{band}
+    dtype: float64
+    unit: d (MJD)
+    group: "Per band: position"
+    description: Mean time of the band's detections, the epoch of ra_{band}, dec_{band}.
+
+  # --- Per band: photometry -----------------------------------------------
+  - name: mag_{band}
+    dtype: float32
+    unit: AB mag
+    group: "Per band: photometry"
+    description: Zero-point-corrected weighted mean magnitude.
+  - name: mag_err_{band}
+    dtype: float32
+    unit: AB mag
+    group: "Per band: photometry"
+    description: Error of mag_{band}, from calibrated errors.
+  - name: mag_std_{band}
+    dtype: float32
+    unit: AB mag
+    group: "Per band: photometry"
+    description: Standard deviation of the detections' magnitudes.
+  - name: mag_chi2_{band}
+    dtype: float32
+    unit: ""
+    group: "Per band: photometry"
+    description: >
+      Reduced χ² of the magnitudes about their mean, with calibrated errors, on
+      n_det_{band} − 1 degrees of freedom.
+  - name: var_{band}
+    dtype: int8
+    unit: ""
+    group: "Per band: photometry"
+    description: >
+      Variability flag. 1: variable (n_det_{band} ≥ 5 and χ² significant at ≥ 5σ,
+      one-sided p ≤ 2.87e-7). 0: tested, not variable. −1: n_det_{band} < 5, not
+      tested.
+
+  # --- Per band: detections and coverage ----------------------------------
+  - name: n_det_{band}
+    dtype: int16
+    unit: ""
+    group: "Per band: detections and coverage"
+    description: Detections in the band (all pass the per-exposure quality cut).
+  - name: n_cover_{band}
+    dtype: int16
+    unit: ""
+    group: "Per band: detections and coverage"
+    description: >
+      Exposures that could have detected the star: every exposure with a detection,
+      plus covering exposures without one whose DQ is clean near the star.
+  - name: n_cover_fp_{band}
+    dtype: int16
+    unit: ""
+    group: "Per band: detections and coverage"
+    description: Exposures whose footprint holds the star, ignoring DQ.
+  - name: n_masked_{band}
+    dtype: int16
+    unit: ""
+    group: "Per band: detections and coverage"
+    description: Covering exposures left out of n_cover_{band} for DQ (n_cover_fp − n_cover).
+  - name: n_dq_flagged_{band}
+    dtype: int16
+    unit: ""
+    group: "Per band: detections and coverage"
+    description: >
+      Detections with unusable pixels within 3 px (n_masked_r3 > 0) or a SATURATED
+      bit in dq_or_r3.
+  - name: frac_det_{band}
+    dtype: float32
+    unit: ""
+    group: "Per band: detections and coverage"
+    description: n_det_{band} / n_cover_{band}.
+  - name: pass_{band}
+    dtype: bool
+    unit: ""
+    group: "Per band: detections and coverage"
+    description: frac_det_{band} ≥ 0.25.
+
+  # --- Per band: fit quality ----------------------------------------------
+  - name: med_chisq_{band}
+    dtype: float32
+    unit: ""
+    group: "Per band: fit quality"
+    description: Median CrowdPhot χ² of the band's detections.
+  - name: med_crowding_{band}
+    dtype: float32
+    unit: ""
+    group: "Per band: fit quality"
+    description: Median CrowdPhot crowding of the band's detections.
+  - name: med_sharpness_{band}
+    dtype: float32
+    unit: ""
+    group: "Per band: fit quality"
+    description: Median CrowdPhot sharpness of the band's detections.
+  - name: med_signif_{band}
+    dtype: float32
+    unit: ""
+    group: "Per band: fit quality"
+    description: Median CrowdPhot significance of the band's detections.

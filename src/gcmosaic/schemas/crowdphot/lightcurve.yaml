@@ -1,0 +1,132 @@
+# Fields of the nested `lightcurve` column of `objects`: one entry per detection,
+# sorted by MJD. Same keys as objects.yaml.
+
+table: lightcurve
+title: lightcurve (nested; one entry per detection)
+description: >
+  Every detection of the star that passes the per-exposure quality cut, in every
+  filter, including filters that fail the detection-fraction rule. Positions are
+  tangent-plane offsets from the star's catalog ra, dec, so the entries also trace
+  the star's trajectory.
+
+columns:
+
+  # --- Exposure -----------------------------------------------------------
+  - name: exposure_id
+    dtype: int32
+    unit: ""
+    group: Exposure
+    description: Key into exposures.parquet (image name, detector, visit, zero point).
+  - name: band
+    dtype: string
+    dictionary: true
+    unit: ""
+    group: Exposure
+    description: Filter.
+  - name: mjd
+    dtype: float64
+    unit: d (MJD)
+    group: Exposure
+    description: Exposure mid-time.
+
+  # --- Position -----------------------------------------------------------
+  - name: dxi
+    dtype: float32
+    unit: mas
+    group: Position
+    description: >
+      Gnomonic (tangent-plane) offset toward east of this detection from the star's
+      catalog ra, dec.
+  - name: deta
+    dtype: float32
+    unit: mas
+    group: Position
+    description: Gnomonic offset toward north, as for dxi.
+  - name: dxi_err
+    dtype: float32
+    unit: mas
+    group: Position
+    description: Reported error of dxi (not calibrated).
+  - name: deta_err
+    dtype: float32
+    unit: mas
+    group: Position
+    description: Reported error of deta (not calibrated).
+  - name: dxi_deta_corr
+    dtype: float32
+    unit: ""
+    group: Position
+    description: Correlation coefficient of the dxi and deta errors.
+
+  # --- Photometry ---------------------------------------------------------
+  - name: mag
+    dtype: float32
+    unit: AB mag
+    group: Photometry
+    description: Zero-point-corrected magnitude.
+  - name: mag_err
+    dtype: float32
+    unit: AB mag
+    group: Photometry
+    description: Reported magnitude error (not calibrated).
+  - name: mag_inst
+    dtype: float32
+    unit: mag
+    group: Photometry
+    description: >
+      Instrumental magnitude, −2.5 log10(F / (DN/s)), with F the fitted flux in DN/s
+      before any zero point. mag − mag_inst is the exposure's zero point.
+
+  # --- Detector and fit ---------------------------------------------------
+  - name: x
+    dtype: float32
+    unit: pix
+    group: Detector and fit
+    description: Detector column (CrowdPhot convention, 0-based).
+  - name: y
+    dtype: float32
+    unit: pix
+    group: Detector and fit
+    description: Detector row (CrowdPhot convention, 0-based).
+  - name: chisq
+    dtype: float32
+    unit: ""
+    group: Detector and fit
+    description: CrowdPhot χ² of the PSF fit.
+  - name: crowding
+    dtype: float32
+    unit: ""
+    group: Detector and fit
+    description: CrowdPhot crowding.
+  - name: sharpness
+    dtype: float32
+    unit: ""
+    group: Detector and fit
+    description: CrowdPhot sharpness.
+  - name: significance
+    dtype: float32
+    unit: ""
+    group: Detector and fit
+    description: CrowdPhot significance.
+
+  # --- Data quality -------------------------------------------------------
+  - name: npix
+    dtype: int16
+    unit: pix
+    group: Data quality
+    description: Good pixels in the source's fit box.
+  - name: npix_frac
+    dtype: float32
+    unit: ""
+    group: Data quality
+    description: npix over the median npix of the star's detections in this band.
+  - name: dq_or_r3
+    dtype: uint32
+    unit: ""
+    group: Data quality
+    description: Bitwise OR of the DQ bits of all pixels within 3 px.
+  - name: n_masked_r3
+    dtype: int8
+    unit: pix
+    group: Data quality
+    description: Pixels within 3 px that the photometry treated as unusable.
