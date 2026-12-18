@@ -21,6 +21,18 @@ schema.column_names('crowdphot', 'objects', bands=['F146'])  # star-level + F146
   the straight-line fit to all filters. A star whose detections span less than 1 d gets no proper
   motion: its `ra`, `dec` are the weighted mean position, at its own mean time `ref_epoch`. `ra_{band}`, `dec_{band}` are the plain weighted means of
   one filter's detections, at that filter's mean time `mjd_{band}`.
+- **Colour-dependent position corrections.** CrowdPhot fits each filter with one PSF, so a
+  star's measured position shifts with its colour by an amount that differs between filters.
+  The red bands F158, F184 and F213 agree with one another and define the frame. Before the
+  astrometric fit we correct every detection in F062, F087, F106, F129 and F146 onto the star's
+  mean position in the red bands. Each band's correction is measured from at least 30 reference
+  stars that are close to the star both on the detector and in colour `mag_F146 − mag_F213`,
+  and is interpolated smoothly between grid points. For stars
+  without both F146 and F213, the colour is predicted from their other bands
+  (`color_corr_source` = 1), with its error in `color_corr_index_err`. Each detection records
+  the correction it received (`dxi_color_corr`, `deta_color_corr`; 0 in the red bands), and
+  each band its weighted mean, so the corrections can be backed out. Removing them changes the
+  detections, so `ra`, `dec` and the proper motion then have to be refit.
 - **Errors in RA** are on the sky: `ra_err` already includes cos δ, as `pmra` is μ_α cos δ (as in
   Gaia).
 - **Times** are MJD (d).

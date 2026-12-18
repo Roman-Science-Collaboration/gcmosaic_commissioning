@@ -10,3 +10,7 @@
   more than 3 pixels. Stars whose detections span less than 1 d get no proper motion: their
   `ra`, `dec` are the weighted mean position at their own mean time, which becomes `ref_epoch`.
   The variability flag is documented under known issues.
+- 2026-12-17: colour-dependent position corrections of F062–F146 onto the red bands (F158,
+  F184, F213). `objects` gets `color_corr_index`, `color_corr_index_err`,
+  `color_corr_source`, `color_corr_flag` and per band `dxi_color_corr_{band}`,
+  `deta_color_corr_{band}`; the lightcurve gets `dxi_color_corr`, `deta_color_corr`.

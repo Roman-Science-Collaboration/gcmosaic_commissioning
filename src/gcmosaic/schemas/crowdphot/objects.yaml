@@ -156,6 +156,37 @@ columns:
       Renormalized unit-weight error: uwe over the median uwe of stars with the same
       main band, magnitude and n_det_total. About 1 for a well-behaved single star;
       high values flag blends, binaries and mis-centred fits.
+  - name: color_corr_index
+    dtype: float32
+    unit: mag
+    group: Astrometric fit
+    description: >
+      Colour c = mag_F146 − mag_F213 used for the colour-dependent position corrections:
+      measured when the star has both bands, otherwise predicted from its other bands
+      (see color_corr_source). NaN when no colour could be assigned.
+  - name: color_corr_index_err
+    dtype: float32
+    unit: mag
+    group: Astrometric fit
+    description: >
+      Error of color_corr_index: the photometric error of the measured colour, or the
+      calibrated error of the prediction for the star's combination of bands.
+  - name: color_corr_source
+    dtype: int8
+    unit: ""
+    group: Astrometric fit
+    description: >
+      Source of color_corr_index. 0: measured mag_F146 − mag_F213. 1: predicted from
+      the star's other bands by nearest neighbours in colour space among stars with a
+      measured colour. −1: none.
+  - name: color_corr_flag
+    dtype: int8
+    unit: ""
+    group: Astrometric fit
+    description: >
+      Bits. 0: corrections applied normally. 1: no colour, so no colour correction was
+      applied. 2: the colour lies outside the reference stars' range for at least one
+      corrected band, so that band's correction was held at the end of its range.
 
   # --- Per band: position -------------------------------------------------
   - name: ra_{band}
@@ -183,6 +214,19 @@ columns:
     unit: d (MJD)
     group: "Per band: position"
     description: Mean time of the band's detections, the epoch of ra_{band}, dec_{band}.
+  - name: dxi_color_corr_{band}
+    dtype: float32
+    unit: mas
+    group: "Per band: position"
+    description: >
+      Weighted mean, over the band's detections, of the colour-dependent correction
+      added to their positions (lightcurve dxi_color_corr), toward east. The red bands
+      F158, F184 and F213 define the frame and are not corrected, so this is 0 for them.
+  - name: deta_color_corr_{band}
+    dtype: float32
+    unit: mas
+    group: "Per band: position"
+    description: As dxi_color_corr_{band}, toward north.
 
   # --- Per band: photometry -----------------------------------------------
   - name: mag_{band}

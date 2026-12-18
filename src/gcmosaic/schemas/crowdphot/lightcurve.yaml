@@ -57,6 +57,19 @@ columns:
     unit: ""
     group: Position
     description: Correlation coefficient of the dxi and deta errors.
+  - name: dxi_color_corr
+    dtype: float32
+    unit: mas
+    group: Position
+    description: >
+      Colour-dependent position correction already added to this detection, toward
+      east: dxi without it is dxi − dxi_color_corr. 0 for the reference bands F158, F184
+      and F213, and when no correction was applied (see color_corr_flag).
+  - name: deta_color_corr
+    dtype: float32
+    unit: mas
+    group: Position
+    description: As dxi_color_corr, toward north.
 
   # --- Photometry ---------------------------------------------------------
   - name: mag
