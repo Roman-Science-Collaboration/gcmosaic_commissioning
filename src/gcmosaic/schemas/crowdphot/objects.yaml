@@ -227,6 +227,19 @@ columns:
     unit: mas
     group: "Per band: position"
     description: As dxi_color_corr_{band}, toward north.
+  - name: dxi_phase_corr_{band}
+    dtype: float32
+    unit: mas
+    group: "Per band: position"
+    description: >
+      Weighted mean, over the band's detections, of the pixel-phase correction added to
+      their positions (lightcurve dxi_phase_corr), toward east. 0 for bands without a
+      phase correction.
+  - name: deta_phase_corr_{band}
+    dtype: float32
+    unit: mas
+    group: "Per band: position"
+    description: As dxi_phase_corr_{band}, toward north.
 
   # --- Per band: photometry -----------------------------------------------
   - name: mag_{band}

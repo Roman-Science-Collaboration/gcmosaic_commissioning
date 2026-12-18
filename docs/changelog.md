@@ -14,3 +14,5 @@
   F184, F213). `objects` gets `color_corr_index`, `color_corr_index_err`,
   `color_corr_source`, `color_corr_flag` and per band `dxi_color_corr_{band}`,
   `deta_color_corr_{band}`; the lightcurve gets `dxi_color_corr`, `deta_color_corr`.
+- 2026-12-18: pixel-phase correction recorded per detection (`dxi_phase_corr`,
+  `deta_phase_corr`) and per band (`dxi_phase_corr_{band}`, `deta_phase_corr_{band}`).
