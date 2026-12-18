@@ -25,9 +25,9 @@ schema.column_names('crowdphot', 'objects', bands=['F146'])  # star-level + F146
   star's measured position shifts with its colour by an amount that differs between filters.
   The red bands F158, F184 and F213 agree with one another and define the frame. Before the
   astrometric fit we correct every detection in F062, F087, F106, F129 and F146 onto the star's
-  mean position in the red bands. Each band's correction is measured from at least 30 reference
-  stars that are close to the star both on the detector and in colour `mag_F146 − mag_F213`,
-  and is interpolated smoothly between grid points. For stars
+  mean position in the red bands. Each band's correction is a smooth function of the star's colour
+  `mag_F146 − mag_F213` plus a smaller term that varies over the detector. Every value comes from
+  at least 30 reference stars. For stars
   without both F146 and F213, the colour is predicted from their other bands
   (`color_corr_source` = 1), with its error in `color_corr_index_err`. Each detection records
   the correction it received (`dxi_color_corr`, `deta_color_corr`; 0 in the red bands), and
