@@ -32,7 +32,8 @@ have detected it:
   detection, and with no unusable DQ pixel within 2 px of the star's position.
 
 An image without a detection whose DQ is bad at the star is left out (`n_masked_{band}`), so
-masked pixels do not count against a star. `n_cover_fp_{band}` counts all covering images,
+masked pixels do not count against a star. So is an image in which the star sits inside a
+bright-star mask (`n_masked_bright_{band}`); its detections there were removed. `n_cover_fp_{band}` counts all covering images,
 ignoring DQ.
 
 Where a filter has only 1–4 images, one detection is enough to pass. Over much of the mosaic,

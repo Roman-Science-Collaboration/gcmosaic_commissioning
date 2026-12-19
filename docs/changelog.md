@@ -18,3 +18,7 @@
   `deta_phase_corr`) and per band (`dxi_phase_corr_{band}`, `deta_phase_corr_{band}`).
 - 2026-12-18: a star that passes the detection-fraction rule in F146 alone is kept
   (`n_bands_pass = 1`). Other single-filter stars are still dropped.
+- 2026-12-18: bright-star masks (halo and diffraction spikes) per exposure, in the detector
+  frame. Detections inside them are removed before matching. `objects` gets `dist_bright`,
+  `bright_flag` and per band `n_masked_bright_{band}`; `n_cover_{band}` leaves out masked
+  exposures.

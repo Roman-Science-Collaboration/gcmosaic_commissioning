@@ -51,6 +51,24 @@ normal χ² while its fit rests on fewer pixels. Each lightcurve entry carries:
 In `objects`, `n_dq_flagged_{band}` counts a filter's detections with `n_masked_r3` > 0 or the
 SATURATED bit set.
 
+## Bright stars and diffraction spikes: `bright_flag`, `dist_bright`
+
+Bright stars leave halos and diffraction spikes that the photometry can fit as faint sources. In
+every exposure, each bright star gets a mask in the detector's pixel frame: a disk for the halo
+and four or more spike rectangles, scaled with the star's brightness and the filter. Spikes are
+fixed to the telescope, so the mask turns with the detector, not with the sky. Detections inside
+a mask are removed before the exposures are matched, so they are in no lightcurve and no count.
+
+| Column | Meaning |
+|---|---|
+| `bright_flag` | Bits: 1 inside a halo, 2 on a spike, in at least one covering exposure; 4 the star is itself a bright star with a mask. |
+| `dist_bright` (arcsec) | Distance to the nearest masked bright star. |
+| `n_masked_bright_{band}` | Covering exposures in which the star sat inside a mask; these are left out of `n_cover_{band}`. |
+
+A star with `bright_flag` set has lost detections to the mask, so its `n_det_{band}` and
+lightcurve come from the exposures where it sat outside the mask. A real star much brighter than
+the spike or halo at its position is kept.
+
 ## Extent: `spread_model`
 
 CrowdPhot's `spread_model` compares a source's profile with the PSF: 0 for a point source, above

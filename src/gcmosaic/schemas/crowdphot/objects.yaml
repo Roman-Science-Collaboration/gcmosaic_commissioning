@@ -110,6 +110,22 @@ columns:
     description: >
       More than one candidate within the merge radius in some band when the band
       stacks were merged into stars.
+  - name: dist_bright
+    dtype: float32
+    unit: arcsec
+    group: Detections and merge
+    description: >
+      Distance to the nearest bright star that has a mask (halo and diffraction
+      spikes). NaN if none lies within the longest spike length.
+  - name: bright_flag
+    dtype: int8
+    unit: ""
+    group: Detections and merge
+    description: >
+      Bit flags from the bright-star masks: 1 = inside a halo in at least one
+      covering exposure; 2 = on a diffraction spike in at least one covering
+      exposure; 4 = the star is itself a mask centre (a bright star). Detections
+      inside a mask are removed before matching; see n_masked_bright_{band}.
 
   # --- Astrometric fit ----------------------------------------------------
   - name: pmra
@@ -287,7 +303,8 @@ columns:
     group: "Per band: detections and coverage"
     description: >
       Exposures that could have detected the star: every exposure with a detection,
-      plus covering exposures without one whose DQ is clean near the star.
+      plus covering exposures without one whose DQ is clean near the star and where
+      the star is outside every bright-star mask.
   - name: n_cover_fp_{band}
     dtype: int16
     unit: ""
@@ -297,7 +314,17 @@ columns:
     dtype: int16
     unit: ""
     group: "Per band: detections and coverage"
-    description: Covering exposures left out of n_cover_{band} for DQ (n_cover_fp − n_cover).
+    description: >
+      Covering exposures left out of n_cover_{band} for DQ. n_cover_fp − n_cover =
+      n_masked + n_masked_bright.
+  - name: n_masked_bright_{band}
+    dtype: int16
+    unit: ""
+    group: "Per band: detections and coverage"
+    description: >
+      Covering exposures in which the star falls inside a bright-star mask (halo or
+      diffraction spike). Its detections there are removed, and these exposures
+      are left out of n_cover_{band}.
   - name: n_dq_flagged_{band}
     dtype: int16
     unit: ""
