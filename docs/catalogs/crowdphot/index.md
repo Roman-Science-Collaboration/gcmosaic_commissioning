@@ -28,8 +28,8 @@ detection in every filter. It is a [HATS](https://hats.readthedocs.io) collectio
    constant stars scatter as their errors predict. Means, flags and fit statistics use the
    calibrated errors; the lightcurve keeps the reported ones.
 6. **Merging filters into stars.** The per-filter stacks are matched by position into stars. A
-   star is kept if it passes the detection-fraction rule in at least 2 filters
-   ([Selection](selection.md)).
+   star is kept if it passes the detection-fraction rule in at least 2 filters, or in F146
+   alone ([Selection](selection.md)).
 7. **Astrometric fit and flags.** A straight line (position at a reference epoch plus proper
    motion) is fit to every detection in every filter. This gives `ra`, `dec`, the proper motion
    and `ruwe`. Each filter also gets a variability flag ([Quality flags](quality_flags.md)).

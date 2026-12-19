@@ -38,14 +38,24 @@ ignoring DQ.
 Where a filter has only 1–4 images, one detection is enough to pass. Over much of the mosaic,
 the quality cut and the 2-filter rule therefore do most of the trimming.
 
-## 3. At least 2 filters
+## 3. At least 2 filters, or F146 alone
 
-A star is kept if it passes in at least 2 filters (`n_bands_pass` ≥ 2). The catalog therefore
-covers only the area seen in at least 2 filters. Once kept, a star carries every detection that
+A star is kept if it passes in at least 2 filters (`n_bands_pass` ≥ 2), or if it passes in F146
+alone. A star that passes in one other filter only, such as F213, is dropped. The catalog
+therefore covers the area seen in F146 or in at least 2 filters.
+
+F146-only stars are the rows with `n_bands_pass = 1`. They include faint stars too red for the
+blue filters and too faint for F213. They also include more artifacts than the rest of the
+catalog, because no second filter confirms them. A spike artifact repeats at the same position
+in every image of a visit, and where F146 has only 1–4 images a single detection passes. To
+leave them out, select `n_bands_pass >= 2`.
+
+Once kept, a star carries every detection that
 passed the quality cut, in every filter, including filters where it fails the detection-fraction
 rule. Use `pass_{band}` to tell those filters apart.
 
 ## Tightening the selection
 
 The catalog keeps the counts behind every rule, so you can select more strictly without a
-rerun. For example, `n_det_F146 >= 2`, `frac_det_F146 >= 0.5`, or `n_bands_pass >= 3`.
+rerun. For example, `n_det_F146 >= 2`, `frac_det_F146 >= 0.5`, `n_bands_pass >= 2` (no F146-only stars), or
+`n_bands_pass >= 3`.

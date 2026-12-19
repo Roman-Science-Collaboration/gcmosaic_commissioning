@@ -23,7 +23,9 @@ shifts it toward the neighbour. These detections stay in the star's lightcurve a
 
 PSF mismatch leaves residuals around bright stars that can be fit as faint sources. The
 per-exposure quality cut removes most of them, and the rest seldom pass the detection-fraction
-rule in 2 filters. Saturated pixels are not masked in the photometry, so the cores of saturated
+rule in 2 filters. F146-only stars (`n_bands_pass = 1`) have no second filter to confirm them,
+so artifacts are more common among them, especially along diffraction spikes, which repeat at
+the same position in every image of a visit. Saturated pixels are not masked in the photometry, so the cores of saturated
 stars are fit. Their detections carry the SATURATED bit in `dq_or_r3`.
 
 ## Variability flag

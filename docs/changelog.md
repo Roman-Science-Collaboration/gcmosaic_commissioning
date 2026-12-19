@@ -16,3 +16,5 @@
   `deta_color_corr_{band}`; the lightcurve gets `dxi_color_corr`, `deta_color_corr`.
 - 2026-12-18: pixel-phase correction recorded per detection (`dxi_phase_corr`,
   `deta_phase_corr`) and per band (`dxi_phase_corr_{band}`, `deta_phase_corr_{band}`).
+- 2026-12-18: a star that passes the detection-fraction rule in F146 alone is kept
+  (`n_bands_pass = 1`). Other single-filter stars are still dropped.
