@@ -26,7 +26,7 @@ per-exposure quality cut removes most of them, and the rest seldom pass the dete
 rule in 2 filters. Detections inside the bright-star masks (halos and spikes) are removed before
 matching ([Quality flags](quality_flags.md)); artifacts beyond the masks can remain. Saturated
 pixels are not masked in the photometry, so the cores of saturated
-stars are fit. Their detections carry the SATURATED bit in `dq_or_r3`.
+stars are fit. Their detections carry the SATURATED bit in `dq_or_r2`.
 
 ## Variability flag
 
@@ -37,6 +37,14 @@ far more often than isolated ones. The magnitude errors are also calibrated with
 per filter, which overestimates the errors of some stars and underestimates those of others,
 depending on brightness. Check a flagged star's lightcurve, `ruwe` and nearby stars before
 trusting the flag.
+
+## `ruwe` runs high
+
+On the WFI14 test pixel, about 17 % of clean stars (isolated, unsaturated, not variable) have
+`ruwe` > 1.4, against about 11 % in an earlier processing with a simpler alignment. The excess is
+largest at F146 17–21 AB mag. Its cause is under investigation. Nearly all saturated stars have
+`ruwe` > 1.4. Until this is resolved, treat `ruwe` as a relative ranking rather than a calibrated
+test.
 
 ## Astrometric frame (first release)
 

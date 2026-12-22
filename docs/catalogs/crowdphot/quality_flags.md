@@ -13,14 +13,15 @@ plus a proper motion. With calibrated errors, the unit-weight error is
 
 defined for at least 3 detections. A star whose detections span less than 1 d gets no proper
 motion (`pmra`, `pmdec` are NaN). Its χ² is about the weighted mean position, on
-2 `n_det_total` − 2 degrees of freedom. `ruwe` divides `uwe` by its median among stars of the same
-main filter (the one with most detections), magnitude and number of detections. This follows
-Gaia's RUWE. A well-behaved single star has `ruwe` ≈ 1. High values flag:
+2 `n_det_total` − 2 degrees of freedom. `ruwe` divides `uwe` by a reference value measured on clean stars
+only (isolated, unsaturated, not variable, no `bright_flag`, not `merge_ambiguous`) and applies
+it to every star, so stars that are not clean keep their excess. This follows Gaia's RUWE. A well-behaved single star has `ruwe` ≈ 1. High values flag:
 
 - blends and unresolved binaries, including blends whose components differ in color, which shift
   the position from filter to filter;
 - fits pulled by neighbours or artifacts;
-- detections of two different stars merged into one row.
+- detections of two different stars merged into one row;
+- saturated stars, nearly all of which have `ruwe` > 1.4.
 
 In the first release (stage A frame; see the [catalog page](index.md)), image-to-image frame
 errors raise every star's `ruwe` together.
@@ -45,10 +46,10 @@ normal χ² while its fit rests on fewer pixels. Each lightcurve entry carries:
 | Field | Meaning |
 |---|---|
 | `npix` (pix), `npix_frac` | Good pixels in the fit box, and that over the star's median in this filter. Low values mean lost pixels. |
-| `n_masked_r3` (pix) | Unusable pixels within 3 px of the detection. |
-| `dq_or_r3` | Bitwise OR of all DQ bits within 3 px, including bits the photometry does not mask, such as SATURATED. |
+| `n_masked_r2` (pix) | Unusable pixels within 2 px of the detection. |
+| `dq_or_r2` | Bitwise OR of all DQ bits within 2 px, including bits the photometry does not mask, such as SATURATED. |
 
-In `objects`, `n_dq_flagged_{band}` counts a filter's detections with `n_masked_r3` > 0 or the
+In `objects`, `n_dq_flagged_{band}` counts a filter's detections with `n_masked_r2` > 0 or the
 SATURATED bit set.
 
 ## Bright stars and diffraction spikes: `bright_flag`, `dist_bright`
@@ -62,7 +63,7 @@ a mask are removed before the exposures are matched, so they are in no lightcurv
 | Column | Meaning |
 |---|---|
 | `bright_flag` | Bits: 1 inside a halo, 2 on a spike, in at least one covering exposure; 4 the star is itself a bright star with a mask. |
-| `dist_bright` (arcsec) | Distance to the nearest masked bright star. |
+| `dist_bright` (arcsec) | Distance to the nearest bright star whose own mask (halo radius or spike length) reaches the star; NaN if none does. |
 | `n_masked_bright_{band}` | Covering exposures in which the star sat inside a mask; these are left out of `n_cover_{band}`. |
 
 A star with `bright_flag` set has lost detections to the mask, so its `n_det_{band}` and

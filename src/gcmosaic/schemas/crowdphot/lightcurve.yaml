@@ -159,13 +159,13 @@ columns:
     unit: ""
     group: Data quality
     description: npix over the median npix of the star's detections in this band.
-  - name: dq_or_r3
+  - name: dq_or_r2
     dtype: uint32
     unit: ""
     group: Data quality
-    description: Bitwise OR of the DQ bits of all pixels within 3 px.
-  - name: n_masked_r3
+    description: Bitwise OR of the DQ bits of all pixels within 2 px.
+  - name: n_masked_r2
     dtype: int8
     unit: pix
     group: Data quality
-    description: Pixels within 3 px that the photometry treated as unusable.
+    description: Pixels within 2 px that the photometry treated as unusable.

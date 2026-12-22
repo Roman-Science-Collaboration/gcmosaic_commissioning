@@ -24,3 +24,7 @@
   exposures.
 - 2026-12-21: the F146-alone exception is withdrawn; every kept star passes in at least 2
   filters. Against JWST only about a third of F146-only stars were real.
+- 2026-12-21: the DQ indicators use a 2 px radius, as the coverage count does: `dq_or_r3` and
+  `n_masked_r3` become `dq_or_r2` and `n_masked_r2`. `dist_bright` counts only bright stars whose
+  own mask reaches the star (NaN otherwise). `ruwe` is normalised on clean stars only; a known
+  issue notes its excess.
