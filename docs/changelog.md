@@ -22,3 +22,5 @@
   frame. Detections inside them are removed before matching. `objects` gets `dist_bright`,
   `bright_flag` and per band `n_masked_bright_{band}`; `n_cover_{band}` leaves out masked
   exposures.
+- 2026-12-21: the F146-alone exception is withdrawn; every kept star passes in at least 2
+  filters. Against JWST only about a third of F146-only stars were real.

@@ -14,7 +14,7 @@ title: objects (one row per kept star)
 description: >
   Star-level columns, then per-band columns with the filter as a suffix
   (mag_F146). A star is kept if at least 2 filters pass the detection-fraction
-  rule (pass_{band}), or if F146 passes alone.
+  rule (pass_{band}).
 
 columns:
 
@@ -100,9 +100,7 @@ columns:
     dtype: int8
     unit: ""
     group: Detections and merge
-    description: >-
-      Number of bands with pass_{band} true; ≥ 2, or 1 for stars kept on F146
-      alone (select n_bands_pass >= 2 to leave them out).
+    description: Number of bands with pass_{band} true; ≥ 2 for every row.
   - name: merge_ambiguous
     dtype: bool
     unit: ""
