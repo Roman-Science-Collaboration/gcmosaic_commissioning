@@ -52,7 +52,7 @@ normal χ² while its fit rests on fewer pixels. Each lightcurve entry carries:
 In `objects`, `n_dq_flagged_{band}` counts a filter's detections with `n_masked_r2` > 0 or the
 SATURATED bit set.
 
-## Bright stars and diffraction spikes: `bright_flag`, `dist_bright`
+## Bright stars and diffraction spikes: `bright_flag`, `dist_bright`, `spike_ridge`
 
 Bright stars leave halos and diffraction spikes that the photometry can fit as faint sources. In
 every exposure, each bright star gets a mask in the detector's pixel frame: a disk for the halo
@@ -69,6 +69,26 @@ a mask are removed before the exposures are matched, so they are in no lightcurv
 A star with `bright_flag` set has lost detections to the mask, so its `n_det_{band}` and
 lightcurve come from the exposures where it sat outside the mask. A real star much brighter than
 the spike or halo at its position is kept.
+
+### Unmasked spikes: `spike_ridge`
+
+Some bright stars are saturated in F062 and F087 but too faint in the red bands to reach the
+saturated-area threshold for a spike mask there. Their spikes are left unmasked in F129–F213,
+and the photometry fits sources along them. `spike_ridge` marks stars that may be such artefacts.
+No star is removed.
+
+A bright blue star is a saturated area of at least 30 px in an F062 or F087 image. In each F129,
+F146, F158, F184 and F213 exposure, every saturated area within 0.3″ of a bright blue star that
+has no spike mask of its own gets a spike zone. Saturated areas must be at least 10 px in F129
+and 31.6 px in the other bands, and areas within 10 px of a larger one are dropped. The zone covers
+points within 1.5 px of any of the 12 spike axes (detector frame), from sqrt(A_sat / π) + 4 px out
+to 120 px from the centroid. A star is flagged when it passes in at most 2 bands
+(`n_bands_pass ≤ 2`) and at least half of its lightcurve detections, over all bands, lie in a
+spike zone.
+
+The same test with axes midway between the spikes gives the chance rate. In the 13 test pixels,
+artefacts (flagged minus control) make up 9–64 % of the flagged stars, so many flagged stars are
+real. Use `spike_ridge = False` to select clean samples, not as proof that a star is an artefact.
 
 ## Extent: `spread_model`
 

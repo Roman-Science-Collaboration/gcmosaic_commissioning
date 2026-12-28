@@ -28,3 +28,6 @@
   `n_masked_r3` become `dq_or_r2` and `n_masked_r2`. `dist_bright` counts only bright stars whose
   own mask reaches the star (NaN otherwise). `ruwe` is normalised on clean stars only; a known
   issue notes its excess.
+- 2026-12-28: `objects` gets `spike_ridge`, a flag for possible artefacts on the unmasked
+  diffraction spikes of stars saturated in F062 or F087 but not masked in F129–F213. No star is
+  removed.

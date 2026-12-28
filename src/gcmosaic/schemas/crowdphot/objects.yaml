@@ -125,6 +125,20 @@ columns:
       covering exposure; 2 = on a diffraction spike in at least one covering
       exposure; 4 = the star is itself a mask centre (a bright star). Detections
       inside a mask are removed before matching; see n_masked_bright_{band}.
+  - name: spike_ridge
+    dtype: bool
+    unit: ""
+    group: Detections and merge
+    description: >
+      Possible diffraction-spike artefact of a bright blue star that has no spike
+      mask of its own in the red bands. True when n_bands_pass ≤ 2 and at least
+      half of the star's lightcurve detections (all bands) lie in a spike zone: in
+      an F129–F213 exposure, within 1.5 px of one of the 12 spike axes, between
+      sqrt(A_sat / π) + 4 px and 120 px from a saturated area (A_sat ≥ 10 px in
+      F129, ≥ 31.6 px in F146–F213) that lies within 0.3 arcsec of a star with
+      A_sat ≥ 30 px in F062 or F087. Many flagged stars are real (the artefact
+      fraction is 9–64 % per test pixel); use it to select clean samples, not to
+      reject stars as artefacts. No star is removed.
 
   # --- Astrometric fit ----------------------------------------------------
   - name: pmra
