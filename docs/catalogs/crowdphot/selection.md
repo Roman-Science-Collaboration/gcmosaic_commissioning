@@ -27,14 +27,18 @@ have detected it:
 
 `n_cover_{band}` counts:
 
-- every image with a detection of the star, whatever its data quality; plus
-- every image whose footprint holds the star at least 5 px inside the detector edge, without a
-  detection, and with no unusable DQ pixel within 2 px of the star's position.
+- every image whose footprint holds the star at least 5 px inside the detector edge; plus
+- every image with a detection of the star although the star lies outside that inset footprint
+  (detections within about 5 px of a detector edge).
 
-An image without a detection whose DQ is bad at the star is left out (`n_masked_{band}`), so
-masked pixels do not count against a star. So is an image in which the star sits inside a
-bright-star mask (`n_masked_bright_{band}`); its detections there were removed. `n_cover_fp_{band}` counts all covering images,
-ignoring DQ.
+Neither DQ nor the bright-star masks reduce `n_cover_{band}`. An image in which the star's
+detection was removed (by the bright-star mask in F062–F129, or by the DQ rule in
+[Quality flags](quality_flags.md)) still counts, so a star that sits inside a mask or on bad
+pixels in most images can fail this test. `n_cover_fp_{band}` counts only the inset footprints
+and equals `n_cover_{band}` except for stars near a detector edge. `n_masked_{band}` (images
+without a kept detection that have an unusable pixel within 2 px of the star) and
+`n_masked_bright_{band}` (images without a kept detection in which the star sits inside a mask)
+are informational and do not enter the fraction.
 
 Where a filter has only 1–4 images, one detection is enough to pass. Over much of the mosaic,
 the quality cut and the 2-filter rule therefore do most of the trimming.

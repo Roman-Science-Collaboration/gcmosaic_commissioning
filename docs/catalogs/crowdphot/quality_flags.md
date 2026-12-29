@@ -49,46 +49,58 @@ normal χ² while its fit rests on fewer pixels. Each lightcurve entry carries:
 | `n_masked_r2` (pix) | Unusable pixels within 2 px of the detection. |
 | `dq_or_r2` | Bitwise OR of all DQ bits within 2 px, including bits the photometry does not mask, such as SATURATED. |
 
-In `objects`, `n_dq_flagged_{band}` counts a filter's detections with `n_masked_r2` > 0 or the
-SATURATED bit set.
+A detection with a HOT pixel, or a DO_NOT_USE pixel without SATURATED, within 1 px is removed
+before matching; no column counts these removals. In `objects`, `n_dq_flagged_{band}` counts a
+filter's kept detections with `n_masked_r2` > 0 or the SATURATED bit set.
 
 ## Bright stars and diffraction spikes: `bright_flag`, `dist_bright`, `spike_ridge`
 
 Bright stars leave halos and diffraction spikes that the photometry can fit as faint sources. In
-every exposure, each bright star gets a mask in the detector's pixel frame: a disk for the halo
-and four or more spike rectangles, scaled with the star's brightness and the filter. Spikes are
-fixed to the telescope, so the mask turns with the detector, not with the sky. Detections inside
-a mask are removed before the exposures are matched, so they are in no lightcurve and no count.
+every exposure, each bright star gets a shape in the detector's pixel frame: a disk for the halo
+and four or more spike rectangles, scaled with the star's brightness and the filter (F213 shapes
+have no spikes). Spikes are fixed to the telescope, so the shape turns with the detector, not
+with the sky. Saturated areas that recur on the same detector pixels at pointings more than 30″
+apart are detector defects, not stars, and get no shape.
+
+In F062, F087, F106 and F129 the shapes are masks: detections inside them are removed before the
+exposures are matched, so they are in no lightcurve and no count, unless the source is much
+brighter than the halo or spike at its position. F146, F158, F184 and F213 are not masked.
+Against JWST, most of the sources a mask removed in those bands were real stars, and removing
+them cost about 5 points of bright-star completeness in F146 (14–16 points within 1″ of a
+saturated star) without improving purity.
 
 | Column | Meaning |
 |---|---|
-| `bright_flag` | Bits: 1 inside a halo, 2 on a spike, in at least one covering exposure; 4 the star is itself a bright star with a mask. |
-| `dist_bright` (arcsec) | Distance to the nearest bright star whose own mask (halo radius or spike length) reaches the star; NaN if none does. |
-| `n_masked_bright_{band}` | Covering exposures in which the star sat inside a mask; these are left out of `n_cover_{band}`. |
+| `bright_flag` | Bits, from the shapes of all 8 bands, set if true in at least one covering exposure: 1 inside a halo, 2 on a spike, 4 within 2 px of a shape centre (normally the star is itself a bright star). Shapes alone decide, so a star can be flagged although nothing was removed. |
+| `dist_bright` (arcsec) | Distance to the nearest bright star whose own shape (halo radius or spike length) reaches the star, its own centre skipped; NaN if none does. |
+| `n_masked_bright_{band}` | F062–F129: covering exposures without a kept detection in which the star sits inside a mask. Always 0 in F146–F213. Informational; it does not enter `n_cover_{band}`. |
 
-A star with `bright_flag` set has lost detections to the mask, so its `n_det_{band}` and
-lightcurve come from the exposures where it sat outside the mask. A real star much brighter than
-the spike or halo at its position is kept.
+Exposures with fewer than 50 detections of kept stars in the pixel are skipped for all three
+columns. In F062–F129 a star with `bright_flag` set may have lost detections to the mask, so its
+`n_det_{band}` and lightcurve come from the exposures where it sat outside the mask.
 
 ### Unmasked spikes: `spike_ridge`
 
-Some bright stars are saturated in F062 and F087 but too faint in the red bands to reach the
-saturated-area threshold for a spike mask there. Their spikes are left unmasked in F129–F213,
-and the photometry fits sources along them. `spike_ridge` marks stars that may be such artefacts.
-No star is removed.
+Some bright stars are saturated in F062 and F087 but too faint in F129 to reach the
+saturated-area threshold for a spike mask there, and F146–F213 are not masked at all. Their
+spikes are therefore unmasked in F129–F213, and the photometry fits sources along them.
+`spike_ridge` marks stars that may be such artefacts. No star is removed.
 
 A bright blue star is a saturated area of at least 30 px in an F062 or F087 image. In each F129,
 F146, F158, F184 and F213 exposure, every saturated area within 0.3″ of a bright blue star that
 has no spike mask of its own gets a spike zone. Saturated areas must be at least 10 px in F129
 and 31.6 px in the other bands, and areas within 10 px of a larger one are dropped. The zone covers
 points within 1.5 px of any of the 12 spike axes (detector frame), from sqrt(A_sat / π) + 4 px out
-to 120 px from the centroid. A star is flagged when it passes in at most 2 bands
+to 120 px from the centroid, or to the spike length of the mask shape for that saturated area
+where that is longer. A star is flagged when it passes in at most 2 bands
 (`n_bands_pass ≤ 2`) and at least half of its lightcurve detections, over all bands, lie in a
 spike zone.
 
 The same test with axes midway between the spikes gives the chance rate. In the 13 test pixels,
-artefacts (flagged minus control) make up 9–64 % of the flagged stars, so many flagged stars are
-real. Use `spike_ridge = False` to select clean samples, not as proof that a star is an artefact.
+artefacts (flagged minus control) make up 10–68 % of the flagged stars (about half overall), so
+many flagged stars are real. Against JWST, 52–77 % of flagged stars are real, against 74–89 % of
+the rest. Use `spike_ridge = False` to select clean samples, not as proof that a star is an
+artefact.
 
 ## Extent: `spread_model`
 

@@ -21,8 +21,8 @@ detection in every filter. It is a [HATS](https://hats.readthedocs.io) collectio
    we match each filter's detections across images with
    [FlyStar](https://github.com/MovingUniverseLab/flystar), in order-12 sub-tiles (52″).
 4. **Coverage.** For each star and filter we count the images that could have detected it,
-   `n_cover`. This uses the detector footprints and leaves out images whose data quality (DQ)
-   mask is bad at the star's position and that have no detection there.
+   `n_cover`, from the detector footprints inset by 5 px, plus any image with a detection just
+   outside that inset edge. Data quality (DQ) and bright-star masks do not reduce it.
 5. **Zero points and error calibration.** Per-image photometric zero points come from stars
    common to many images. Reported errors are rescaled, per filter and magnitude, so that
    constant stars scatter as their errors predict. Means, flags and fit statistics use the

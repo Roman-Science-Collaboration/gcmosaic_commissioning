@@ -113,18 +113,23 @@ columns:
     unit: arcsec
     group: Detections and merge
     description: >
-      Distance to the nearest bright star whose own mask (halo or diffraction
-      spikes) reaches this far, i.e. within that star's halo radius or spike
-      length. NaN if no bright star's mask reaches the position.
+      Distance to the nearest bright-star mask centre whose own halo or spike
+      shape holds the star, from the shapes of all 8 bands. The star's own
+      centre (within 2 px) is skipped, so a bright star can have bright_flag > 0
+      and dist_bright NaN. NaN if no bright star's shape reaches the position.
   - name: bright_flag
     dtype: int8
     unit: ""
     group: Detections and merge
     description: >
-      Bit flags from the bright-star masks: 1 = inside a halo in at least one
-      covering exposure; 2 = on a diffraction spike in at least one covering
-      exposure; 4 = the star is itself a mask centre (a bright star). Detections
-      inside a mask are removed before matching; see n_masked_bright_{band}.
+      Bit flags from the bright-star mask shapes of all 8 bands, set if true in
+      at least one covering exposure of any band: 1 = inside a halo disk; 2 = on
+      a diffraction spike (F213 shapes have no spikes); 4 = within 2 px of a mask
+      centre, normally the bright star itself. The shapes alone decide (no flux
+      exemption), so a star can be flagged although none of its detections was
+      removed; detections are removed only in F062–F129. Exposures with fewer than
+      50 kept-star detections in the pixel are skipped, and masks on detector
+      defects are left out.
   - name: spike_ridge
     dtype: bool
     unit: ""
@@ -136,9 +141,10 @@ columns:
       an F129–F213 exposure, within 1.5 px of one of the 12 spike axes, between
       sqrt(A_sat / π) + 4 px and 120 px from a saturated area (A_sat ≥ 10 px in
       F129, ≥ 31.6 px in F146–F213) that lies within 0.3 arcsec of a star with
-      A_sat ≥ 30 px in F062 or F087. Many flagged stars are real (the artefact
-      fraction is 9–64 % per test pixel); use it to select clean samples, not to
-      reject stars as artefacts. No star is removed.
+      A_sat ≥ 30 px in F062 or F087; the outer radius is the larger of 120 px and
+      the spike length of the mask shape for that saturated area. Many flagged
+      stars are real (the artefact fraction is 10–68 % per test pixel); use it to
+      select clean samples, not to reject stars as artefacts. No star is removed.
 
   # --- Astrometric fit ----------------------------------------------------
   - name: pmra
@@ -317,35 +323,46 @@ columns:
     unit: ""
     group: "Per band: detections and coverage"
     description: >
-      Exposures that could have detected the star: every exposure with a detection,
-      plus covering exposures without one whose DQ is clean near the star and where
-      the star is outside every bright-star mask.
+      Exposures that could have detected the star: those whose footprint, inset by
+      5 px, holds the star's mean position in the band, plus those with a detection
+      of the star although that position is outside the inset footprint (detections
+      within about 5 px of a detector edge). DQ and bright-star masks do not reduce
+      it. For a star without a source in the band, its own position is used.
   - name: n_cover_fp_{band}
     dtype: int16
     unit: ""
     group: "Per band: detections and coverage"
-    description: Exposures whose footprint holds the star, ignoring DQ.
+    description: >
+      Exposures whose footprint, inset by 5 px, holds the star, ignoring DQ and
+      detections. Equal to n_cover_{band} except for stars near a detector edge.
   - name: n_masked_{band}
     dtype: int16
     unit: ""
     group: "Per band: detections and coverage"
     description: >
-      Covering exposures left out of n_cover_{band} for DQ. n_cover_fp − n_cover =
-      n_masked + n_masked_bright.
+      Exposures whose inset footprint holds the star, with no kept detection of it,
+      and with an unusable pixel (DO_NOT_USE, NO_LIN_CORR or HOT) within 2 px of its
+      predicted position. Informational: it does not enter n_cover or frac_det.
+      "Kept" means after the quality cut, the bright-star mask and the DQ removal,
+      so an exposure whose detection was removed can count here, but the column is
+      not a count of removals. Always ≤ n_cover − n_det.
   - name: n_masked_bright_{band}
     dtype: int16
     unit: ""
     group: "Per band: detections and coverage"
     description: >
-      Covering exposures in which the star falls inside a bright-star mask (halo or
-      diffraction spike). Its detections there are removed, and these exposures
-      are left out of n_cover_{band}.
+      F062–F129 only (always 0 in F146–F213, which are not masked): covering
+      exposures without a kept detection in which the star's predicted position is
+      inside a bright-star mask (halo or spike, not flux-exempt, not within 2 px of
+      the mask centre). Informational: it does not enter n_cover. Exposures with
+      fewer than 50 kept-star detections in the pixel are skipped; can overlap
+      n_masked_{band}.
   - name: n_dq_flagged_{band}
     dtype: int16
     unit: ""
     group: "Per band: detections and coverage"
     description: >
-      Detections with unusable pixels within 2 px (n_masked_r2 > 0) or a SATURATED
+      Kept detections with unusable pixels within 2 px (n_masked_r2 > 0) or a SATURATED
       bit in dq_or_r2.
   - name: frac_det_{band}
     dtype: float32

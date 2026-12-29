@@ -31,3 +31,13 @@
 - 2026-12-28: `objects` gets `spike_ridge`, a flag for possible artefacts on the unmasked
   diffraction spikes of stars saturated in F062 or F087 but not masked in F129–F213. No star is
   removed.
+- 2026-12-28: the bright-star mask removes detections only in F062, F087, F106 and F129; F146,
+  F158, F184 and F213 are not masked (against JWST, most sources it removed there were real).
+  `bright_flag` and `dist_bright` still use the shapes of all 8 bands; `n_masked_bright_{band}`
+  is 0 in F146–F213. Saturated areas that recur on the same detector pixels at different
+  pointings are treated as detector defects and get no mask. `spike_ridge` searches to each
+  spike's own length where it exceeds 120 px.
+- 2026-12-28: documentation fix: `n_cover_{band}` is the inset-footprint count plus edge
+  detections; DQ and masks never reduced it. `n_masked_{band}` and `n_masked_bright_{band}` are
+  informational. The detection-level DQ removal (HOT, or DO_NOT_USE without SATURATED, within
+  1 px) is now described.

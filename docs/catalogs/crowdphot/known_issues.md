@@ -23,8 +23,10 @@ shifts it toward the neighbour. These detections stay in the star's lightcurve a
 
 PSF mismatch leaves residuals around bright stars that can be fit as faint sources. The
 per-exposure quality cut removes most of them, and the rest seldom pass the detection-fraction
-rule in 2 filters. Detections inside the bright-star masks (halos and spikes) are removed before
-matching ([Quality flags](quality_flags.md)); artifacts beyond the masks can remain. Saturated
+rule in 2 filters. In F062–F129, detections inside the bright-star masks (halos and spikes) are
+removed before matching ([Quality flags](quality_flags.md)). F146–F213 are not masked, because
+against JWST most masked sources there were real stars; artifacts along spikes can remain, and
+`spike_ridge` marks the likeliest ones. Saturated
 pixels are not masked in the photometry, so the cores of saturated
 stars are fit. Their detections carry the SATURATED bit in `dq_or_r2`.
 
