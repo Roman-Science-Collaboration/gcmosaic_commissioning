@@ -38,6 +38,30 @@ least 5 detections in that filter. It is 0 if the test was run and failed, and �
 fewer than 5 detections. A single bad detection can set the flag, so check flagged stars'
 lightcurves against the DQ columns below.
 
+### Blends: `blend_flag_{band}`, `dist_neighbour`
+
+Two stars closer than about 1.5 FWHM can be fit as one source in some exposures and as two in
+others, which makes a constant star look variable. `blend_flag_{band}` marks this, with
+r = 1.5 × the band's nominal FWHM (0.16″ in F146, 0.25″ in F213):
+
+| Bit | Meaning |
+|---|---|
+| 1 | A kept neighbour lies within r. |
+| 2 | The magnitudes are bimodal: two groups split by ≥ 5 `mag_err` and ≥ 3 × the scatter within each group (at least 5 detections). |
+| 4 | The star is brighter, or shifted toward the neighbour, in exposures where the neighbour is not detected (\|t\| ≥ 3). |
+| 8 | The star and the neighbour are detected alternately. |
+
+A star with `var_{band}` = 1, bit 1 and bit 2 or 4 is a blend candidate. In the test pixels about
+a fifth of the F146 variables (16 % in F213) are such candidates, against 1–2 % of the constant
+stars. Bit 8 is as common among constant stars as among variables, so it is not used for the
+candidate test. `dist_neighbour` (arcsec) is the distance to the nearest other kept star.
+
+### Single sharp detections: `single_sharp_bands`
+
+Bit i of `single_sharp_bands` (F062 = bit 0 … F213 = bit 7) is set when the star has exactly one
+detection in that band and its sharpness is above 1.2. Such detections are often cosmic rays or
+hot pixels, so a star whose passing bands rest on them deserves caution.
+
 ## Data quality under a detection
 
 CrowdPhot.jl leaves masked pixels out of its fits, so a detection on masked pixels can have a

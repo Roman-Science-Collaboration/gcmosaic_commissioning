@@ -37,6 +37,8 @@
   is 0 in F146–F213. Saturated areas that recur on the same detector pixels at different
   pointings are treated as detector defects and get no mask. `spike_ridge` searches to each
   spike's own length where it exceeds 120 px.
+- 2026-12-28: `objects` gets columns the stacking already wrote: `blend_flag_{band}`,
+  `dist_neighbour` and `single_sharp_bands` (uint8, a new schema dtype).
 - 2026-12-28: documentation fix: `n_cover_{band}` is the inset-footprint count plus edge
   detections; DQ and masks never reduced it. `n_masked_{band}` and `n_masked_bright_{band}` are
   informational. The detection-level DQ removal (HOT, or DO_NOT_USE without SATURATED, within

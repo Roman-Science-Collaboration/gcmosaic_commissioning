@@ -10,7 +10,7 @@ from importlib import resources
 import yaml
 
 # Data types a schema may use (Arrow / pandas names).
-DTYPES = ('int8', 'int16', 'int32', 'int64', 'uint32', 'float32', 'float64',
+DTYPES = ('int8', 'int16', 'int32', 'int64', 'uint8', 'uint32', 'float32', 'float64',
           'bool', 'string')
 
 # Keys every column entry must have.

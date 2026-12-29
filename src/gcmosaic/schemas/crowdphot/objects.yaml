@@ -108,6 +108,19 @@ columns:
     description: >
       More than one candidate within the merge radius in some band when the band
       stacks were merged into stars.
+  - name: single_sharp_bands
+    dtype: uint8
+    unit: ""
+    group: Detections and merge
+    description: >
+      Bit i set when band i (F062 = bit 0, F087 = bit 1, … F213 = bit 7) has
+      exactly one detection of the star and that detection's sharpness is above
+      1.2. Such single sharp detections are often cosmic rays or hot pixels.
+  - name: dist_neighbour
+    dtype: float32
+    unit: arcsec
+    group: Detections and merge
+    description: Distance to the nearest other kept star, from its position in any band.
   - name: dist_bright
     dtype: float32
     unit: arcsec
@@ -311,6 +324,17 @@ columns:
       Variability flag. 1: variable (n_det_{band} ≥ 5 and χ² significant at ≥ 5σ,
       one-sided p ≤ 2.87e-7). 0: tested, not variable. −1: n_det_{band} < 5, not
       tested.
+  - name: blend_flag_{band}
+    dtype: int8
+    unit: ""
+    group: "Per band: photometry"
+    description: >
+      Bit flags for blending with a neighbour, r = 1.5 × the band's nominal FWHM:
+      1 = a kept neighbour within r; 2 = bimodal magnitudes (split ≥ 5 mag_err and
+      ≥ 3 × the within-group scatter, n_det ≥ 5); 4 = brighter or shifted toward
+      the neighbour in exposures where the neighbour is not detected (|t| ≥ 3);
+      8 = detected alternately with the neighbour. A variable star with bit 1 and
+      bit 2 or 4 is a blend candidate.
 
   # --- Per band: detections and coverage ----------------------------------
   - name: n_det_{band}
