@@ -156,7 +156,7 @@ columns:
       F129, ≥ 31.6 px in F146–F213) that lies within 0.3 arcsec of a star with
       A_sat ≥ 30 px in F062 or F087; the outer radius is the larger of 120 px and
       the spike length of the mask shape for that saturated area. Many flagged
-      stars are real (the artefact fraction is 10–68 % per test pixel); use it to
+      stars are real (the artefact fraction is 10–74 % per test pixel); use it to
       select clean samples, not to reject stars as artefacts. No star is removed.
 
   # --- Astrometric fit ----------------------------------------------------

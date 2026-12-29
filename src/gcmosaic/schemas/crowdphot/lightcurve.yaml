@@ -78,7 +78,7 @@ columns:
       Pixel-phase correction already added to this detection, toward east: an empirical
       function of where the star fell within its pixel (x mod 1, y mod 1), which removes
       a position bias of the PSF fit. dxi without it is dxi − dxi_phase_corr. 0 for bands
-      without a phase correction (currently all but F146).
+      without a phase correction (currently all but F087 and F146).
   - name: deta_phase_corr
     dtype: float32
     unit: mas

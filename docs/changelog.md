@@ -43,3 +43,6 @@
   detections; DQ and masks never reduced it. `n_masked_{band}` and `n_masked_bright_{band}` are
   informational. The detection-level DQ removal (HOT, or DO_NOT_USE without SATURATED, within
   1 px) is now described.
+- 2026-12-28: documentation fix: the pixel-phase correction is applied in F087 as well as
+  F146 (`dxi_phase_corr`, `deta_phase_corr` are non-zero in both). The `spike_ridge` artefact
+  fraction in the test pixels is 10–74 % (57 % overall) with the final settings.

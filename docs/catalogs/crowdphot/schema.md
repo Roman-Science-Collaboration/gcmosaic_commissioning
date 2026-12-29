@@ -35,8 +35,9 @@ schema.column_names('crowdphot', 'objects', bands=['F146'])  # star-level + F146
   detections, so `ra`, `dec` and the proper motion then have to be refit.
 - **Pixel-phase correction.** The PSF is undersampled, so a fitted position is biased by an
   amount that depends on where the star falls within its pixel. In F146 this bias reaches a few
-  mas. We remove it with an empirical table in (x mod 1, y mod 1) before the colour corrections
-  and the astrometric fit. Each detection records the correction it received
+  mas (median correction about 2 mas); in F087 it is smaller (median about 0.3 mas). We remove
+  it in these two bands with an empirical table in (x mod 1, y mod 1) before the colour
+  corrections and the astrometric fit; the other six bands get no phase correction. Each detection records the correction it received
   (`dxi_phase_corr`, `deta_phase_corr`; 0 in bands without one), and each band its weighted mean.
 - **Errors in RA** are on the sky: `ra_err` already includes cos δ, as `pmra` is μ_α cos δ (as in
   Gaia).

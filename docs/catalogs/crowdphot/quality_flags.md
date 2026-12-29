@@ -121,7 +121,7 @@ where that is longer. A star is flagged when it passes in at most 2 bands
 spike zone.
 
 The same test with axes midway between the spikes gives the chance rate. In the 13 test pixels,
-artefacts (flagged minus control) make up 10–68 % of the flagged stars (about half overall), so
+artefacts (flagged minus control) make up 10–74 % of the flagged stars (57 % overall), so
 many flagged stars are real. Against JWST, 52–77 % of flagged stars are real, against 74–89 % of
 the rest. Use `spike_ridge = False` to select clean samples, not as proof that a star is an
 artefact.
