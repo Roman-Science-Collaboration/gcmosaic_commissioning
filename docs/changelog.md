@@ -46,3 +46,21 @@
 - 2026-12-28: documentation fix: the pixel-phase correction is applied in F087 as well as
   F146 (`dxi_phase_corr`, `deta_phase_corr` are non-zero in both). The `spike_ridge` artefact
   fraction in the test pixels is 10–74 % (57 % overall) with the final settings.
+- 2026-12-30: positions of saturated detections are corrected for telescope motion during the
+  exposure (one translation, rotation and scale per exposure, scaled by a brightness curve per
+  filter and read pattern; colour-matched in F146). No new column.
+- 2026-12-30: each order-10 pixel's frame is built from the red-band images and tied to Gaia
+  DR3 with one 6-parameter map. `objects` gets `edge_frame` (frames from 2 red images at the
+  mosaic edges and in thinly covered pixels) and `frame_group` (images that cannot join the main
+  frame are aligned and tied to Gaia as separate groups).
+- 2026-12-30: `color_corr_flag` bit 4: no colour model in the pixel. Pixels without F146 get no
+  colour correction (value 5). The red bands F158, F184 and F213 get small colour corrections
+  that sum to zero for each star.
+- 2026-12-30: error calibration per 0.5 mag bin for positions in all filters, with separate,
+  larger magnitude terms for saturated detections; pixels with too few stars use terms pooled
+  over many pixels. Known issues added: crowding and the variability flag, saturated-star
+  photometry, position errors, pixels without F146.
+- 2026-12-30: the schema page gets a column overview of `objects` and `lightcurve` and a section
+  on the time series (position and magnitude vs time), with an LSDB example.
+- 2026-12-30: known issue: three small edge pixels (7389805, 7379149, 7379637) are left out of
+  the catalog because they have too few detections to align.

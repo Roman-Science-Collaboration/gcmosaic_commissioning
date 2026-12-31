@@ -36,7 +36,8 @@ columns:
     group: Position
     description: >
       Gnomonic (tangent-plane) offset toward east of this detection from the star's
-      catalog ra, dec.
+      catalog ra, dec. Detections with the SATURATED bit in dq_or_r2 include the
+      bright-star position correction (not stored separately).
   - name: deta
     dtype: float32
     unit: mas
@@ -63,8 +64,9 @@ columns:
     group: Position
     description: >
       Colour-dependent position correction already added to this detection, toward
-      east: dxi without it is dxi − dxi_color_corr. 0 for the reference bands F158, F184
-      and F213, and when no correction was applied (see color_corr_flag).
+      east: dxi without it is dxi − dxi_color_corr. Small in the reference bands F158,
+      F184 and F213, where a star's corrections sum to zero; 0 when no correction was
+      applied (see color_corr_flag).
   - name: deta_color_corr
     dtype: float32
     unit: mas

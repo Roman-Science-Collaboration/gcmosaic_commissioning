@@ -127,3 +127,36 @@ def test_catalog_path():
         paths.catalog_path('nope')
 
     return None
+
+
+@pytest.mark.parametrize('table', ['objects', 'lightcurve'])
+def test_schema_page_overview(table):
+    """The overview table on the schema page lists exactly the schema's columns."""
+
+    import re
+    from pathlib import Path
+
+    # Read the docs page that holds the hand-written overview tables.
+    repo = Path(__file__).resolve().parents[1]
+    page = (repo / 'docs' / 'catalogs' / 'crowdphot' / 'schema.md').read_text()
+
+    # Cut out the overview section of this table: from its heading to the next heading.
+    start = page.index(f'### `{table}`:')
+    end = page.index('\n#', start + 1)
+    section = page[start:end]
+
+    # Column names are the backticked words in the second cell of each table row.
+    listed = set()
+    for line in section.splitlines():
+        cells = line.split('|')
+        if line.startswith('| ') and len(cells) > 3 and '`' in cells[2]:
+            listed.update(re.findall(r'`([^`]+)`', cells[2]))
+
+    # The nested column is listed in the objects overview but is not an objects column.
+    listed.discard('lightcurve')
+
+    names = {c['name'] for c in schema.load_table('crowdphot', table)['columns']}
+    assert listed == names, (f'missing {sorted(names - listed)}, '
+                             f'extra {sorted(listed - names)}')
+
+    return None

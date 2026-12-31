@@ -26,7 +26,7 @@ Once the catalog is released:
 import lsdb
 from gcmosaic import paths, schema
 
-# Load only the columns you need: the full table has about 190 columns.
+# Load only the columns you need: the full table has 256 columns.
 objects = lsdb.open_catalog(
     paths.catalog_path('crowdphot', must_exist=True),
     columns=['star_id', 'ra', 'dec', 'ruwe', 'mag_F146', 'mag_F213',

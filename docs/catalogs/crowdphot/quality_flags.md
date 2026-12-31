@@ -23,8 +23,37 @@ it to every star, so stars that are not clean keep their excess. This follows Ga
 - detections of two different stars merged into one row;
 - saturated stars, nearly all of which have `ruwe` > 1.4.
 
-In the first release (stage A frame; see the [catalog page](index.md)), image-to-image frame
-errors raise every star's `ruwe` together.
+With calibrated position errors, saturated stars now have `ruwe` near that of fainter stars
+(about 18 % above 1.4 in the test pixels). About a quarter of all stars still have `ruwe` > 1.4
+([Known issues](known_issues.md)).
+
+## Astrometric frame: `edge_frame`, `frame_group`
+
+In each order-10 pixel we build one reference frame from the red-band images (F158, F184,
+F213), put the other filters onto it, and tie it to Gaia DR3 ([Schema](schema.md)). Two flags
+record where this recipe had to change.
+
+`edge_frame` is the same for every star of a pixel. It is 0 for the normal frame, built from
+stars seen in at least 3 red-band images. At the mosaic edges and in a few thinly covered pixels
+there are too few red images, so we build the frame from F184 and F213 with stars seen in at
+least 2 images. Then 1 means the usual 6-parameter Gaia tie, 2 a shift-only tie (fewer than 20
+Gaia stars), and 3 no Gaia tie. These frames rest on 2 images, so one poor image cannot be
+outvoted.
+
+`frame_group` is set per star. Some images share no stars with the pixel's main frame, usually
+because their detectors do not overlap it inside the pixel. We align these images among
+themselves as a separate group and tie that group to Gaia on its own.
+
+| Bit | Meaning |
+|---|---|
+| 1 | Some detections come from a separate group with a 6-parameter Gaia tie. |
+| 2 | Some detections come from a separate group with a shift-only Gaia tie (fewer than 20 Gaia stars). |
+| 4 | Some detections come from an image with no frame or Gaia tie. |
+| 8 | The star also has detections in the main frame. |
+
+A star with bit 8 and bit 1 or 2 averages positions from frames that are tied to Gaia
+independently, so its mean position and proper motion can carry an offset between them. Use
+`frame_group == 0` for the most uniform astrometry.
 
 ## Photometry: `var_{band}`, `mag_chi2_{band}`, `mag_err_{band}` vs `mag_std_{band}`
 
@@ -36,7 +65,11 @@ errors raise every star's `ruwe` together.
 `var_{band}` = 1 marks a star whose χ² is significant at ≥ 5σ (one-sided p ≤ 2.87 × 10⁻⁷) with at
 least 5 detections in that filter. It is 0 if the test was run and failed, and −1 if there were
 fewer than 5 detections. A single bad detection can set the flag, so check flagged stars'
-lightcurves against the DQ columns below.
+lightcurves against the DQ columns below. Saturated detections get larger calibrated errors
+than unsaturated ones, because their magnitudes scatter more between exposures. Crowding causes
+most F146 variability flags among stars below saturation, so select on `dist_neighbour`,
+`med_crowding_{band}` and `blend_flag_{band}` before using `var_{band}`
+([Known issues](known_issues.md)).
 
 ### Blends: `blend_flag_{band}`, `dist_neighbour`
 

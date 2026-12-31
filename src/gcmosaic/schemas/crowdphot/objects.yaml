@@ -158,6 +158,30 @@ columns:
       the spike length of the mask shape for that saturated area. Many flagged
       stars are real (the artefact fraction is 10–74 % per test pixel); use it to
       select clean samples, not to reject stars as artefacts. No star is removed.
+  - name: edge_frame
+    dtype: int8
+    unit: ""
+    group: Detections and merge
+    description: >
+      How the reference frame of the star's order-10 pixel was built; the same for
+      every star of the pixel. 0: normal frame, reference stars seen in at least 3
+      red-band (F158, F184, F213) images. 1: frame from F184 and F213 with
+      reference stars in at least 2 images, tied to Gaia DR3 with the 6-parameter
+      map. 2: as 1, with a shift-only Gaia tie (fewer than 20 Gaia stars). 3: as 1,
+      with no Gaia star, so not tied. Values 1–3 occur at the mosaic edges and in
+      a few thinly covered pixels.
+  - name: frame_group
+    dtype: int8
+    unit: ""
+    group: Detections and merge
+    description: >
+      Bits: which frames the star's detections come from. 0: all from the pixel's
+      main frame. 1: some from a group of images that share no stars with the main
+      frame, aligned among themselves and tied to Gaia DR3 with the 6-parameter
+      map. 2: as 1, with a shift-only Gaia tie (fewer than 20 Gaia stars). 4: some
+      from an image with no frame or Gaia tie. 8: the star also has detections in
+      the main frame (set together with 1, 2 or 4), so its mean position combines
+      frames that are tied to Gaia independently.
 
   # --- Astrometric fit ----------------------------------------------------
   - name: pmra
@@ -239,6 +263,9 @@ columns:
       Bits. 0: corrections applied normally. 1: no colour, so no colour correction was
       applied. 2: the colour lies outside the reference stars' range for at least one
       corrected band, so that band's correction was held at the end of its range.
+      4: no band of the star's order-10 pixel has a colour model, so no colour
+      correction exists there; set for every star of the pixel. Pixels without F146
+      have the value 5 for every star.
 
   # --- Per band: position -------------------------------------------------
   - name: ra_{band}
@@ -272,8 +299,10 @@ columns:
     group: "Per band: position"
     description: >
       Weighted mean, over the band's detections, of the colour-dependent correction
-      added to their positions (lightcurve dxi_color_corr), toward east. The red bands
-      F158, F184 and F213 define the frame and are not corrected, so this is 0 for them.
+      added to their positions (lightcurve dxi_color_corr), toward east. In the red
+      bands F158, F184 and F213, which define the frame, the corrections are small and
+      sum to zero for each star, so the red mean position does not move. 0 where no
+      correction was applied (see color_corr_flag).
   - name: deta_color_corr_{band}
     dtype: float32
     unit: mas
